@@ -185,7 +185,7 @@ cases cover it:
 ([atlas-store](https://github.com/semantic-namespace/atlas-store)), with no JVM:
 
 ```sh
-bb registry overview <store-dir> --prefix org/project/
+bb registry overview <store-dir> <ref> --prefix org/project/
 bb registry diff <store-dir> <old-ref> <new-ref> --prefix org/project/
 bb registry-mcp <store-dir> --prefix org/project/    # the same questions as an MCP server
 bb --config <atlas-review>/bb.edn registry ...       # from another repo
