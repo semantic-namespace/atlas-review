@@ -437,7 +437,11 @@
     (is (= "Sun 13:38" (env/ago "2026-10-11T13:38:00Z")))
     (is (= "2026-10-01" (env/ago "2026-10-01T10:00:00Z"))))
   (deploy-to! "dev" "main" :p1 before-merge)
-  (is (some #(and (map? %) (= "2026-10-13T13:05:00+00:00" (:title %))) (tree-seq coll? seq (env-hiccup "deployed/dev")))
+  ;; the instant, however git prints it (+00:00 or Z, by version)
+  (is (some #(and (map? %) (string? (:title %))
+                  (= (java.time.Instant/parse "2026-10-13T13:05:00Z")
+                     (try (.toInstant (java.time.OffsetDateTime/parse (:title %))) (catch Exception _ nil))))
+            (tree-seq coll? seq (env-hiccup "deployed/dev")))
       "the exact time stays on hover"))
 
 (defn- seed!
