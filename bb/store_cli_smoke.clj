@@ -34,8 +34,14 @@
 
 (defn- entry [reg dev-id] (first (filter #(= dev-id (:atlas/dev-id (val %))) reg)))
 
+(def atlas-checkout
+  "The atlas checkout whose core bb.edn pins: atlas core's calendar example
+   (test/app) comes from it."
+  (-> (clojure.java.io/resource "atlas/registry.cljc") clojure.java.io/file
+      fs/parent fs/parent fs/parent fs/parent str))
+
 (defn- example-registry []
-  (cp/add-classpath "test")
+  (cp/add-classpath (str (fs/path atlas-checkout "test")))
   (require 'atlas.ontology.execution-function 'atlas.ontology.interface-endpoint 'app.calendar-availability)
   ((resolve 'app.calendar-availability/init-registry!))
   (-> @registry/registry canon/sanitize canon/strip-volatile))

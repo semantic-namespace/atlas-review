@@ -1,9 +1,15 @@
 {:paths ["src"]
  :deps {org.clojure/clojure {:mvn/version "1.12.4"}
-        io.github.semantic-namespace/atlas {:local/root "../core"}
-        io.github.semantic-namespace/atlas-store {:local/root "../store"}
+        io.github.semantic-namespace/atlas {:git/url "https://github.com/semantic-namespace/atlas"
+                                            :git/sha "d765b05aea7413267d0895c44c9277cc15a94b56"
+                                            :deps/root "core"}
+        io.github.semantic-namespace/atlas-store {:git/url "https://github.com/semantic-namespace/atlas-store"
+                                                  :git/sha "3c63687a94b9e1cd9f24cb3fb57fe6ee361b3144"}
         io.github.semantic-namespace/diff {:git/url "https://github.com/semantic-namespace/diff"
                                           :git/sha "90b5eafd09e7ff6a0ef6784398f20b417e6af3e7"}}
- :aliases {:serve {:main-opts ["-m" "atlas.review.server"]}
+ :aliases {;; sibling checkouts instead of the pins
+           :local {:override-deps {io.github.semantic-namespace/atlas {:local/root "../atlas/core"}
+                                   io.github.semantic-namespace/atlas-store {:local/root "../atlas-store"}}}
+           :serve {:main-opts ["-m" "atlas.review.server"]}
            :test {:extra-paths ["test"]
                   :main-opts ["-e" "(require 'atlas.review.diff-test 'atlas.review.risk-test 'atlas.review.group-test 'atlas.review.reach-test 'atlas.review.deps-bridge-test 'atlas.review.ownership-test 'atlas.review.registry-test 'atlas.review.candidate-base-test) (let [{:keys [fail error]} (clojure.test/run-tests 'atlas.review.diff-test 'atlas.review.risk-test 'atlas.review.group-test 'atlas.review.reach-test 'atlas.review.deps-bridge-test 'atlas.review.ownership-test 'atlas.review.registry-test 'atlas.review.candidate-base-test)] (System/exit (if (pos? (+ fail error)) 1 0)))"]}}}

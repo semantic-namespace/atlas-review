@@ -1,4 +1,4 @@
-# review
+# atlas-review
 
 The [sdiff](https://github.com/semantic-namespace/diff) review server for a
 project with an atlas registry. The report page of a pull request gets
@@ -178,3 +178,30 @@ version, and who depends on it, what consumes what it produces, which test
 cases cover it:
 
 ![The registry decoration of one entity](docs/img/entity.png)
+
+## Without a JVM
+
+`bb.edn` answers the registry questions from a git store checkout
+([atlas-store](https://github.com/semantic-namespace/atlas-store)), with no JVM:
+
+```sh
+bb registry overview <store-dir> --prefix org/project/
+bb registry diff <store-dir> <old-ref> <new-ref> --prefix org/project/
+bb registry-mcp <store-dir> --prefix org/project/    # the same questions as an MCP server
+bb --config <atlas-review>/bb.edn registry ...       # from another repo
+```
+
+## Develop
+
+```sh
+clojure -M:test          # JVM tests
+bb smoke                 # every registry command against a throwaway store
+bb bb-compat             # the namespaces that run without the JVM load in bb
+clojure -M:test:local    # atlas core and atlas-store from sibling checkouts
+```
+
+atlas core, atlas-store and [sdiff](https://github.com/semantic-namespace/diff)
+are pinned by sha in `deps.edn` and `bb.edn`.
+
+atlas-review lived in atlas's `review/` (and `bb registry` in atlas's
+`bb.edn`) until atlas d765b05; this repo keeps its history.
